@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRY OUT TKA SDN 2 Jengkol - Bahasa Indonesia Paket 2</title>
+  <style>
+    :root {
+      --anbk-blue: #2d68a8;
+      --anbk-blue-dark: #1e4e84;
+      --bg-gray: #eef1f5;
+      --border-gray: #dce3ec;
+      --text-main: #222933;
+      --btn-prev: #dc3545;
+      --btn-ragu: #f5b400;
+      --btn-next: #1967d2;
+      --btn-finish: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-gray);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, #2b6cb0 0%, #24558d 100%);
+      color: #ffffff;
+      padding: 16px 32px 58px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin: 2px 0 0;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .main-wrapper {
+      width: 100%;
+      max-width: 1180px;
+      margin: -38px auto 28px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .exam-card {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+      padding: 22px 26px 26px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .login-box {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+
+    .login-box h2 {
+      margin: 0 0 6px;
+      color: var(--anbk-blue-dark);
+      font-size: 1.35rem;
+    }
+
+    .login-box p {
+      margin: 0 0 20px;
+      color: #64748b;
+      font-size: 0.92rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--anbk-blue);
+      box-shadow: 0 0 0 3px rgba(45, 104, 168, 0.15);
+    }
+
+    .soal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .soal-nomor-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .font-sizer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .font-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .font-btn.active {
+      border-color: var(--anbk-blue);
+      background: #eff6ff;
+      color: var(--anbk-blue);
+    }
+
+    .status-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-info {
+      background: #1967d2;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-timer {
+      border: 1.5px solid #93c5fd;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+    }
+
+    .pill-timer strong {
+      color: #1d4ed8;
+    }
+
+    .pill-daftar {
+      background: #1967d2;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mapel-label {
+      font-size: 0.95rem;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .soal-body-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin-top: 16px;
+      min-height: 330px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      background: #ffffff;
+    }
+
+    .soal-body-box.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .panel-kiri {
+      padding: 22px 24px;
+      border-right: 2px dotted #cbd5e1;
+      line-height: 1.7;
+      overflow-y: auto;
+      max-height: 580px;
+    }
+
+    .panel-kiri p {
+      margin: 0 0 12px;
+      text-align: justify;
+    }
+
+    .panel-kanan {
+      padding: 22px 24px;
+      line-height: 1.65;
+      overflow-y: auto;
+      max-height: 580px;
+    }
+
+    .stimulus-judul {
+      font-weight: 700;
+      font-size: 1.08em;
+      margin-bottom: 12px;
+      color: #0f172a;
+      text-align: center;
+    }
+
+    .dialog-line {
+      margin: 0 0 8px;
+    }
+
+    .ilustrasi-wrap {
+      margin: 10px 0 14px;
+      text-align: center;
+    }
+
+    .ilustrasi-wrap svg {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .opsi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opsi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid #dbe3ed;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opsi-item:hover {
+      background: #f8fafc;
+      border-color: #93c5fd;
+    }
+
+    .opsi-item input {
+      margin-top: 4px;
+      transform: scale(1.15);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hint-mcma {
+      font-size: 0.85em;
+      color: #1d4ed8;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .tka-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .tka-table th {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 600;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      font-size: 0.88em;
+    }
+
+    .tka-table td {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      vertical-align: middle;
+    }
+
+    .tka-table td.radio-cell {
+      text-align: center;
+      width: 88px;
+      background: #f8fafc;
+    }
+
+    .tka-table input[type="radio"] {
+      width: 19px;
+      height: 19px;
+      cursor: pointer;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.88em;
+    }
+
+    .flow-box {
+      border: 1.5px solid #0f172a;
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .nav-btn:hover:not(:disabled) { opacity: 0.92; }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-prev { background: var(--btn-prev); }
+    .btn-ragu { background: var(--btn-ragu); color: #ffffff; }
+    .btn-next { background: var(--btn-next); }
+    .btn-finish { background: var(--btn-finish); }
+
+    .btn-ragu input {
+      width: 16px;
+      height: 16px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 10px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 1.05rem; }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    .nomor-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .num-tile {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 10px 0;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .num-tile.answered { background: #16a34a; border-color: #15803d; color: #ffffff; }
+    .num-tile.ragu { background: #f5b400; border-color: #d97706; color: #ffffff; }
+    .num-tile.current { outline: 3px solid #1967d2; }
+
+    .legend-row {
+      display: flex;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: #475569;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .result-panel { text-align: center; padding: 18px 12px; }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 6px solid var(--anbk-blue);
+      margin: 14px 0;
+    }
+
+    .score-circle span { font-size: 0.82rem; color: #475569; font-weight: 600; }
+    .score-circle strong { font-size: 2.3rem; color: var(--anbk-blue-dark); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      .top-banner { padding: 14px 16px 52px; }
+      .soal-body-box { grid-template-columns: 1fr; }
+      .panel-kiri { border-right: none; border-bottom: 2px dotted #cbd5e1; max-height: none; }
+      .panel-kanan { max-height: none; }
+      .status-controls { align-items: flex-start; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-banner">
+    <div class="brand-wrap">
+      <div class="brand-badge">TKA</div>
+      <div>
+        <h1 class="brand-title">TRY OUT TKA SDN 2 Jengkol</h1>
+        <p class="brand-sub">APLIKASI SIMULASI TES KEMAMPUAN AKADEMIK</p>
+      </div>
+    </div>
+    <div class="user-pill" id="headerPeserta">
+      <span>Peserta Belum Login</span>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <section id="loginCard" class="exam-card">
+      <div class="login-box">
+        <h2>Data Peserta Try Out</h2>
+        <p>Silakan lengkapi identitas Anda sebelum memulai pengerjaan soal Bahasa Indonesia (30 Soal).</p>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="mataPelajaran">Mata Pelajaran</label>
+            <select id="mataPelajaran">
+              <option value="Bahasa Indonesia Paket 2" selected>Bahasa Indonesia Paket 2 - SD/MI Kelas VI</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="namaSiswa">Nama Lengkap Siswa</label>
+            <input type="text" id="namaSiswa" placeholder="Masukkan nama lengkap..." />
+          </div>
+          <div class="form-group">
+            <label for="kelas">Kelas</label>
+            <input type="text" id="kelas" value="6" placeholder="Contoh: 6" />
+          </div>
+          <div class="form-group">
+            <label for="noAbsen">No. Absen</label>
+            <input type="number" id="noAbsen" min="1" placeholder="Contoh: 12" />
+          </div>
+        </div>
+
+        <div style="margin-top: 22px; text-align: right;">
+          <button id="btnMulai" class="nav-btn btn-next" style="border-radius: 8px;">
+            Mulai Mengerjakan &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="examCard" class="exam-card hidden">
+      <div class="soal-header">
+        <div>
+          <h2 class="soal-nomor-title" id="labelNomorSoal">Soal nomor 1</h2>
+          <div class="font-sizer">
+            <span>Ukuran font soal:</span>
+            <button type="button" class="font-btn" data-size="14px" style="font-size: 12px;">A</button>
+            <button type="button" class="font-btn active" data-size="16px" style="font-size: 15px;">A</button>
+            <button type="button" class="font-btn" data-size="19px" style="font-size: 19px;">A</button>
+          </div>
+        </div>
+
+        <div class="status-controls">
+          <div class="pill-row">
+            <button type="button" class="pill-info" id="btnInfoSoal">INFORMASI SOAL</button>
+            <div class="pill-timer">Sisa Waktu : <strong id="timerText">01:30:00</strong></div>
+            <button type="button" class="pill-daftar" id="btnDaftarSoal">Daftar Soal &#9638;</button>
+          </div>
+          <div class="mapel-label" id="labelMapelAktif">Bahasa Indonesia Paket 2 - SD/MI Kelas VI</div>
+        </div>
+      </div>
+
+      <div id="soalBodyBox" class="soal-body-box" style="font-size: 16px;">
+        <div id="panelKiri" class="panel-kiri"></div>
+        <div id="panelKanan" class="panel-kanan"></div>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" id="btnPrev" class="nav-btn btn-prev">
+          &#9664; Soal sebelumnya
+        </button>
+
+        <label class="nav-btn btn-ragu" style="user-select: none;">
+          <input type="checkbox" id="chkRagu" />
+          <span>Ragu-ragu</span>
+        </label>
+
+        <button type="button" id="btnNext" class="nav-btn btn-next">
+          Soal berikutnya &#9654;
+        </button>
+      </div>
+    </section>
+
+    <section id="resultCard" class="exam-card hidden">
+      <div class="result-panel">
+        <h2 style="margin: 0; color: var(--anbk-blue-dark);">Try Out Selesai Dikerjakan</h2>
+        <p id="resultIdentitas" style="color: #64748b; margin: 6px 0 10px;"></p>
+
+        <div class="score-circle">
+          <span>NILAI AKHIR</span>
+          <strong id="skorAkhirText">0</strong>
+        </div>
+
+        <p id="ringkasanSkorText" style="font-weight: 600; font-size: 1.05rem; margin: 6px 0;">
+          Total Skor Benar: 0 dari 30 soal
+        </p>
+        <p id="syncStatus" style="font-size: 0.9rem; color: #475569; margin-top: 12px;">
+          Mengirim data ke database spreadsheet...
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalDaftar" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Daftar Soal (1 - 30)</h3>
+        <button type="button" class="close-btn" id="closeDaftar">&times;</button>
+      </div>
+      <div class="nomor-grid" id="gridNomorSoal"></div>
+      <div class="legend-row">
+        <span><i class="dot" style="background:#16a34a;"></i>Sudah dijawab</span>
+        <span><i class="dot" style="background:#f5b400;"></i>Ragu-ragu</span>
+        <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1;"></i>Belum dijawab</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalInfo" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Informasi Pengerjaan</h3>
+        <button type="button" class="close-btn" id="closeInfo">&times;</button>
+      </div>
+      <p style="font-size: 0.92rem; line-height: 1.6; color: #334155; margin: 0;">
+        &bull; Jumlah soal sebanyak <strong>30 butir</strong> (Pilihan Ganda, PG Kompleks MCMA, dan PG Kompleks Kategori).<br />
+        &bull; Pada soal dengan tanda <em>"Jawaban benar lebih dari satu"</em>, centang semua pilihan yang tepat.<br />
+        &bull; Gunakan tombol <strong>Soal sebelumnya</strong>, <strong>Soal berikutnya</strong>, atau <strong>Daftar Soal</strong> untuk berpindah nomor.<br />
+        &bull; Klik tombol <strong>Selesai &amp; Kirim</strong> pada soal nomor 30 untuk mengakhiri ujian.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "MASUKKAN_URL_WEB_APP_APPS_SCRIPT_DI_SINI";
+    const DURASI_DETIK = 90 * 60;
+
+    const TEKS_1 = `
+      <div class="stimulus-judul">Cara-Cara Cerdik Warga Indonesia Mengelola Sampah</div>
+      <p>Beberapa tahun lalu, Desa Sukamaju memiliki masalah besar. Sampah menumpuk di tepi jalan dan menyumbat selokan. Setiap kali hujan deras turun, air meluap ke halaman rumah. Bau tidak sedap membuat warga enggan duduk di teras. Keadaan itu mendorong Bu Lurah mengajak warga mendirikan bank sampah.</p>
+      <p>Sebelum bank sampah berdiri, Bu Lurah mengundang warga berkumpul di balai desa. Sebagian warga mengusulkan agar sampah dibakar saja supaya cepat habis. Usul itu ditolak karena asapnya dapat mengganggu pernapasan, terutama bagi anak-anak dan orang lanjut usia. Ada pula yang berpendapat bahwa urusan sampah cukup diserahkan kepada petugas kebersihan. Padahal, gerobak petugas hanya datang dua kali seminggu dan tidak mampu mengangkut semuanya. Setelah berdiskusi panjang, warga sepakat mencoba cara baru selama tiga bulan. Teras rumah Pak RT dipinjam sebagai tempat penimbangan pertama.</p>
+      <p>Cara kerja bank sampah cukup mudah. Pertama, warga memilah sampah di rumah, misalnya botol plastik, kardus, dan kaleng. Kedua, sampah yang sudah bersih dibawa ke bank sampah setiap hari Minggu. Ketiga, petugas menimbang sampah tersebut. Keempat, nilai sampah dicatat di buku tabungan. Uang tabungan boleh diambil menjelang tahun ajaran baru.</p>
+      <p>Ada beberapa aturan yang harus diperhatikan. Botol plastik harus dikosongkan dan dibilas terlebih dahulu. Kardus dilipat agar tidak memakan tempat. Kertas tidak boleh basah karena harganya akan turun. Pecahan kaca dibungkus tebal dan dipisahkan supaya tidak melukai petugas. Jika sampah masih tercampur, petugas akan meminta pemiliknya memilah ulang. Semula aturan itu dianggap merepotkan. Lama-kelamaan, memilah sampah menjadi kebiasaan yang dilakukan seluruh anggota keluarga, bahkan anak yang masih duduk di taman kanak-kanak.</p>
+      <p>Pada awalnya, hanya sedikit warga yang ikut. Sebagian merasa malu membawa barang bekas. Namun, setelah melihat tetangganya dapat membeli perlengkapan sekolah dari hasil tabungan, mereka pun tertarik. Sekarang, hampir setiap rumah memiliki karung khusus untuk sampah yang masih bernilai. Bagi warga, tumpukan barang bekas telah berubah menjadi "ladang emas".</p>
+      <p>Salah satu warga yang merasakan manfaatnya adalah Pak Darmo, seorang tukang ojek. Selama enam bulan, ia mengumpulkan botol dan kardus yang biasanya dibuang begitu saja. Dari tabungan tersebut, ia dapat membeli sepatu dan tas sekolah baru untuk anaknya. Cerita Pak Darmo menyebar dari mulut ke mulut. Ibu-ibu kelompok dasawisma kemudian ikut memanfaatkan bungkus kemasan untuk dibuat tas belanja dan tempat pensil. Barang-barang itu dipajang di balai desa dan dijual ketika ada acara.</p>
+      <p>Sampah sisa dapur tidak dibawa ke bank sampah. Sampah itu dimasukkan ke dalam tong tertutup dan diolah menjadi kompos. Setelah beberapa minggu, kompos digunakan untuk memupuk tanaman cabai dan tomat di pekarangan.</p>
+      <p>Pekarangan yang dipupuk kompos pun tampak hijau. Saat panen, warga sering saling berbagi cabai dan tomat. Pengeluaran dapur menjadi sedikit berkurang. Karang taruna juga membantu dengan mencatat jumlah sampah yang terkumpul setiap bulan. Catatan itu ditempel di papan pengumuman agar semua warga mengetahui hasil kerja mereka. Ketika jumlahnya meningkat, warga bersorak. Ketika menurun, mereka mencari penyebabnya bersama-sama.</p>
+      <p>Kini, selokan Desa Sukamaju kembali lancar. Anak-anak dapat bermain tanpa terganggu bau. Bu Lurah mengingatkan bahwa kebersihan tidak bisa dijaga oleh satu orang saja. Setiap warga perlu memulai dari rumahnya masing-masing.</p>
+    `;
+
+    const TEKS_2 = `
+      <div class="stimulus-judul">Pasar Pagi Wonorejo</div>
+      <p>Dahulu, para pedagang di Desa Wonorejo berjualan di sepanjang tepi jalan raya. Mereka menggelar dagangan di atas terpal. Pembeli sering berdiri di badan jalan sehingga kendaraan sulit lewat. Jika hujan turun, sayur dan ikan terkena cipratan lumpur. Para pedagang terpaksa membereskan dagangan lebih awal dan sebagian dagangan tidak terjual.</p>
+      <p>Keadaan itu paling terasa pada hari Minggu. Sejak pukul lima pagi, suara klakson bersahutan dengan teriakan pedagang yang menawarkan dagangannya. Angkutan desa yang membawa anak sekolah dan petani sering terhenti cukup lama. Sisa sayur dan bungkus makanan berserakan di selokan. Petugas kebersihan kewalahan karena tidak ada tempat khusus untuk membuang sampah. Beberapa warga yang rumahnya berada di tepi jalan juga mengeluh sebab halaman mereka tertutup oleh lapak.</p>
+      <p>Bu Sumi, penjual sayur, pernah hampir terserempet sepeda motor saat melayani pembeli. Sejak kejadian itu, ia mengusulkan agar pedagang dipindahkan ke lapangan kosong di belakang balai desa. Usul tersebut dibahas dalam musyawarah. Sebagian pedagang khawatir pembeli tidak mau datang karena letaknya agak masuk ke dalam.</p>
+      <p>Musyawarah itu berlangsung hingga malam. Pak Karto, penjual ikan, mengatakan bahwa pelanggannya sudah hafal letak lapaknya. Jika pindah, ia takut dagangannya tidak laku dan membusuk. Kepala desa mendengarkan setiap pendapat dengan sabar. Ia kemudian menawarkan masa percobaan selama satu bulan. Selama masa itu, pedagang tidak dipungut biaya tempat. Usul tersebut membuat sebagian besar pedagang akhirnya setuju, meskipun masih ada yang ragu.</p>
+      <p>Pemerintah desa lalu membangun los beratap, saluran air, dan tempat parkir. Warga bergotong royong memasang papan petunjuk di ujung gang. Pemuda desa membantu pedagang mengangkut meja dan keranjang pada hari kepindahan.</p>
+      <p>Hari-hari pertama ternyata tidak mudah. Pembeli masih datang ke tepi jalan dan kebingungan mencari pedagang langganannya. Pak Karto hanya menjual separuh dari ikan yang dibawanya. Para pemuda lalu berdiri di ujung gang untuk menunjukkan arah. Ibu-ibu menyebarkan kabar melalui pertemuan warga. Perlahan-lahan, pembeli mulai terbiasa dengan tempat yang baru.</p>
+      <p>Sekarang, pasar pagi tertata rapi. Pedagang sayur, ikan, dan jajanan memiliki tempat masing-masing. Pembeli dapat berbelanja tanpa takut tertabrak. Di dekat pintu masuk tersedia tempat cuci tangan dan tempat sampah. Ternyata, pasar justru semakin ramai. Bu Sumi bahkan sering pulang dengan keranjang yang sudah kosong.</p>
+      <p>Setiap akhir pekan, pedagang bergiliran menyapu los dan membersihkan saluran air. Mereka juga mengumpulkan iuran kecil untuk mengganti lampu atau memperbaiki atap yang bocor. "Kalau tempat ini kita rawat bersama, pembeli akan betah," kata Bu Sumi kepada pedagang yang baru bergabung.</p>
+    `;
+
+    const TEKS_3 = `
+      <div class="stimulus-judul">Poster Kelompok Empat</div>
+      <p>Rani, Doni, Wawan, dan Mira mendapat tugas membuat poster tentang hemat energi. Mereka berkumpul di rumah Mira sepulang sekolah.</p>
+      <div class="dialog-line"><strong>Rani:</strong> "Teman-teman, poster ini harus dikumpulkan hari Jumat. Ayo kita bagi tugas."</div>
+      <div class="dialog-line"><strong>Mira:</strong> "Aku setuju. Kita butuh judul, gambar, kalimat ajakan, dan contoh cara menghemat energi. Kalau dikerjakan berempat, pasti cepat selesai."</div>
+      <div class="dialog-line"><strong>Wawan:</strong> "Di perpustakaan ada buku tentang listrik. Aku bisa meminjamnya besok."</div>
+      <div class="dialog-line"><strong>Doni:</strong> "Tidak usah repot. Aku ini paling jago menggambar di sekolah. Kalian tinggal melihat saja."</div>
+      <div class="dialog-line"><strong>Mira:</strong> "Gambarmu memang bagus, Don. Tetapi, ini tugas kelompok. Semua harus ikut."</div>
+      <div class="dialog-line"><strong>Doni:</strong> "Kalau kalian ikut, nanti posternya malah jelek."</div>
+      <div class="dialog-line"><strong>Wawan:</strong> (menunduk) "Aku memang tidak bisa menggambar. Tapi aku bisa mencari informasi di buku."</div>
+      <div class="dialog-line"><strong>Rani:</strong> "Nah, itu penting sekali. Poster yang indah tidak berguna kalau isinya keliru."</div>
+      <div class="dialog-line"><strong>Doni:</strong> "Terserah kalian. Aku akan menggambar sendiri di rumah. Hari Kamis nanti aku bawa, pasti kalian kagum."</div>
+      <div class="dialog-line"><strong>Mira:</strong> "Don, setidaknya beri tahu kami apa yang akan kamu gambar."</div>
+      <div class="dialog-line"><strong>Doni:</strong> (memakai tasnya) "Rahasia. Seniman tidak perlu diatur."</div>
+      <p style="margin-top:10px;">Setelah Doni pulang, ketiga temannya tetap bekerja. Rani mengukur karton dan membuat garis tepi. Wawan membaca buku, lalu menandai bagian yang penting. Mira mencoba beberapa kalimat ajakan dan membacanya dengan suara keras agar terdengar menarik. Mereka sengaja menyisakan bagian tengah karton untuk gambar Doni.</p>
+      <p>Dua hari kemudian, Doni baru menyelesaikan gambar sebuah lampu. Ia bingung menulis ajakan yang tepat.</p>
+      <div class="dialog-line"><strong>Rani:</strong> "Bagaimana gambarnya, Don? Kami sudah menyiapkan tempat di tengah karton."</div>
+      <div class="dialog-line"><strong>Doni:</strong> (membuka gulungan kertas dengan ragu) "Baru sebuah lampu. Berkali-kali aku hapus sampai kertasnya hampir sobek."</div>
+      <div class="dialog-line"><strong>Doni:</strong> "Aduh, waktunya tinggal sehari. Kenapa susah sekali?"</div>
+      <div class="dialog-line"><strong>Mira:</strong> "Aku sudah menulis tiga pilihan kalimat ajakan. Coba pilih."</div>
+      <div class="dialog-line"><strong>Wawan:</strong> "Aku juga mencatat contoh cara menghemat listrik di rumah."</div>
+      <div class="dialog-line"><strong>Doni:</strong> "Maaf, ya. Kemarin aku terlalu besar kepala. Ternyata aku membutuhkan kalian."</div>
+      <div class="dialog-line"><strong>Rani:</strong> "Tidak apa-apa. Ayo kita selesaikan bersama."</div>
+      <div class="dialog-line"><strong>Doni:</strong> "Kalau begitu, aku menggambar anak yang sedang mematikan lampu. Wawan, bisakah kamu jelaskan contoh lainnya supaya gambarnya sesuai?"</div>
+      <div class="dialog-line"><strong>Wawan:</strong> (tersenyum) "Bisa. Mencabut pengisi daya, mematikan televisi yang tidak ditonton, dan membuka jendela pada siang hari."</div>
+      <div class="dialog-line"><strong>Mira:</strong> "Sekarang posternya benar-benar milik kita berempat."</div>
+    `;
+
+    const TEKS_4 = `
+      <div style="text-align:right; font-style:italic; margin-bottom:8px;">Pantai Harapan, 20 Juli</div>
+      <p><strong>Untuk sahabatku, Sekar,</strong></p>
+      <p>Apa kabarmu? Sudah sebulan aku tinggal di dekat pantai mengikuti Ayah yang pindah tugas. Awalnya aku sering merasa sepi karena belum punya teman. Setiap sore aku hanya duduk di teras sambil melihat perahu.</p>
+      <p>Sekolah baruku kecil dan halamannya berpasir. Pada hari pertama, aku hampir tidak berbicara dengan siapa pun. Teman-teman memakai istilah tentang laut yang tidak aku pahami. Ketika istirahat, aku memilih membaca di kelas. Aku sering teringat saat kita makan bekal bersama di bawah pohon ketapang. Ibu bilang aku hanya perlu waktu, tetapi rasanya sebulan itu lama sekali.</p>
+      <p>Minggu lalu, aku diajak Kak Seno, seorang relawan, melihat pelepasan tukik. Tukik adalah anak penyu yang baru menetas. Menurut Kak Seno, induk penyu naik ke pantai pada malam hari untuk bertelur di dalam pasir. Setelah menetas, tukik merayap menuju laut.</p>
+      <p>Kak Seno bercerita bahwa dari sekian banyak tukik yang menetas, hanya sedikit yang dapat hidup sampai dewasa. Di darat, ada kepiting dan burung yang mengintai. Di laut, ada ikan yang lebih besar. Sampah plastik juga berbahaya karena dapat dikira makanan oleh penyu. Oleh karena itu, para relawan bergiliran menjaga tempat penetasan. Telur yang berada di lokasi rawan dipindahkan dengan hati-hati ke tempat yang lebih aman.</p>
+      <p>Kak Seno melarang kami menyalakan lampu terang di pantai pada malam hari. Cahaya lampu dapat membuat tukik salah arah sehingga tidak sampai ke laut. Kami juga tidak boleh memegang tukik sembarangan. Sebelum acara dimulai, kami memunguti sampah plastik di sepanjang jalur menuju air.</p>
+      <p>Sore itu langit berwarna jingga. Kami berbaris di belakang garis tali yang dipasang para relawan. Kak Seno meletakkan baskom di atas pasir, lalu memiringkannya perlahan. Puluhan tukik sebesar telapak tangan anak kecil mulai merayap. Ada yang terbalik, ada pula yang berjalan menyamping. Seorang gadis di sebelahku berbisik memberi semangat, dan aku ikut melakukannya.</p>
+      <p>Saat tukik pertama menyentuh ombak, aku hampir bersorak. Di sana aku berkenalan dengan Laras dan Bagas. Sekarang kami punya jadwal membersihkan pantai setiap hari Sabtu.</p>
+      <p>Laras mengajariku membaca tanda air pasang, sedangkan Bagas suka bercerita tentang perahu ayahnya. Kemarin kami mengumpulkan dua karung sampah. Lelah, tetapi kami pulang sambil tertawa. Sekarang aku tidak lagi menghitung hari sambil melamun. Justru aku menunggu hari Sabtu datang.</p>
+      <p>Aku ingin sekali kamu melihatnya sendiri. Kapan kamu bisa berlibur ke sini?</p>
+      <p style="text-align:right; margin-top:12px;">Salam rindu,<br><strong>Nisa</strong></p>
+    `;
+
+    const TEKS_5 = `
+      <div class="stimulus-judul">Lili si Lebah Kecil</div>
+      <p>Di sebuah taman, hiduplah Lili si Lebah Kecil. Sayapnya paling pendek di antara semua lebah. Ketika teman-temannya terbang jauh ke kebun bunga matahari, Lili hanya mampu terbang sampai pagar. Ia sering merasa tidak berguna.</p>
+      <p>Setiap pagi, para lebah berbaris di depan sarang sebelum berangkat mencari nektar. Bimo si lebah besar selalu menjadi yang pertama. Sayapnya berdengung keras dan ia dapat membawa banyak serbuk sari. Lili pernah mencoba mengikuti rombongan itu. Baru setengah perjalanan, napasnya sudah tersengal dan sayapnya terasa pegal. Ia terpaksa hinggap di sebatang ranting, lalu pulang sendirian dengan kantong nektar yang kosong. Beberapa lebah muda menertawakannya sehingga Lili menunduk sedih.</p>
+      <p>"Untuk apa aku ikut? Aku hanya akan menyusahkan," keluhnya kepada Ratu Lebah. Ratu tersenyum. "Cobalah lihat baik-baik apa yang ada di dekatmu," katanya.</p>
+      <p>"Tetapi, di dekat sini tidak ada apa-apa, Ratu. Semua bunga bagus ada di seberang sungai," jawab Lili. Ratu Lebah mengusap kepalanya dengan lembut. "Mata yang terburu-buru sering melewatkan hal-hal kecil. Teman-temanmu terbang tinggi sehingga hanya melihat yang besar. Barangkali ada sesuatu yang hanya bisa ditemukan oleh lebah sepertimu." Malam itu Lili sulit tidur karena memikirkan ucapan tersebut.</p>
+      <p>Keesokan paginya, Lili mengamati sekitar pagar. Ternyata di balik semak tumbuh bunga-bunga kecil berwarna putih. Bunga itu tersembunyi sehingga tidak pernah dilihat lebah lain. Tubuh Lili yang mungil membuatnya mudah menyelinap di antara ranting. Ia mengumpulkan nektar sedikit demi sedikit dari pagi hingga sore.</p>
+      <p>Hari demi hari, Lili kembali ke tempat itu. Ia mencatat bunga mana yang mekar pada pagi hari dan mana yang baru terbuka menjelang siang. Ia juga menemukan celah daun yang dapat dipakai untuk berteduh. Persediaan yang dibawanya memang sedikit, tetapi terkumpul terus-menerus. Penjaga sarang mulai memperhatikan bahwa Lili selalu pulang dengan kantong penuh.</p>
+      <p>Ketika musim hujan datang, lebah-lebah tidak dapat terbang jauh. Persediaan madu mulai menipis. Lili lalu menunjukkan jalan menuju semak bunga putih. Semua lebah bisa mendapat makanan. Sejak hari itu, Lili tidak pernah lagi malu dengan sayapnya.</p>
+      <p>Bimo datang menghampirinya. "Maaf, dahulu aku mengira hanya lebah bersayap panjang yang berguna," katanya. Lili tersenyum dan mengajaknya menunggu di luar semak. Tubuh Bimo terlalu besar untuk masuk, jadi Lili membawakan nektar dan Bimo mengangkutnya ke sarang. Mereka pun menjadi pasangan kerja yang kompak.</p>
+    `;
+
+    const TEKS_6 = `
+      <div class="stimulus-judul">Nada Milik Tegar</div>
+      <p>Sekolah Tegar akan menampilkan permainan angklung pada acara perpisahan. Angklung adalah alat musik bambu dari Jawa Barat yang dimainkan dengan cara digoyangkan. Setiap angklung menghasilkan nada tertentu. Karena itu, sebuah lagu baru terdengar utuh jika para pemain membunyikan nada secara bergantian dan tepat.</p>
+      <p>Latihan diadakan tiga kali seminggu di aula sekolah. Bu Wening berdiri di depan dan memberi aba-aba dengan gerakan tangan. Setiap gerakan mewakili satu nada. Para pemain harus terus memandang tangan beliau sambil menghitung ketukan di dalam hati. Jika seseorang menggoyang terlalu cepat, bunyinya bertabrakan. Jika terlambat, lagu terasa pincang. Pada minggu pertama, ruangan lebih sering dipenuhi tawa daripada musik. Lambat laun, nada-nada yang berserakan mulai tersusun menjadi lagu.</p>
+      <p>Tegar mendapat angklung bernada sol. Ia kecewa karena nadanya hanya dibunyikan beberapa kali dalam satu lagu. "Bagianku sedikit sekali. Kalau aku tidak datang latihan, pasti tidak ada yang tahu," pikirnya. Sore itu, ia memilih bermain layang-layang.</p>
+      <p>Di lapangan, angin bertiup cukup kencang. Layang-layang Tegar naik tinggi. Namun, ia tidak bisa benar-benar menikmatinya. Dari kejauhan, samar-samar terdengar bunyi angklung dari aula. Ia berusaha tidak memedulikannya. "Hanya sekali tidak datang," katanya kepada diri sendiri. Sampai di rumah, Ibu bertanya mengapa ia pulang lebih cepat. Tegar menjawab bahwa latihan sudah selesai. Malam itu jawabannya terus terngiang di kepalanya.</p>
+      <p>Keesokan harinya, Bu Wening memutar rekaman latihan. Pada beberapa bagian, lagu terdengar terputus. Teman-teman saling memandang. Tegar menyadari bahwa bagian yang kosong itu seharusnya diisi oleh angklungnya. Pipinya terasa panas.</p>
+      <p>Dito, pemain nada mi, berkata bahwa mereka sudah mengulang bagian itu lima kali. Sinta mencoba merangkap dua angklung, tetapi tangannya tidak cukup cepat. Latihan sore itu terpaksa dihentikan sebelum lagunya selesai. Tegar ingin menyembunyikan wajahnya. Ternyata ketidakhadirannya bukan hanya diketahui, melainkan juga menyulitkan semua orang.</p>
+      <p>Bu Wening tidak memarahinya. Beliau hanya berkata bahwa dalam permainan angklung, tidak ada nada yang tidak penting. Tegar meminta maaf kepada teman-temannya. Sejak itu, ia datang paling awal dan memperhatikan aba-aba dengan sungguh-sungguh.</p>
+      <p>Di rumah, ia mengaku kepada Ibu bahwa kemarin ia tidak ikut latihan. Ibu memintanya untuk menepati janji kepada kelompoknya. Tegar kemudian menandai bagian nadanya pada selembar kertas dan berlatih menghitung ketukan sebelum tidur. Ketika ada adik kelas yang mengeluh karena bagiannya sedikit, Tegar menceritakan pengalamannya.</p>
+      <p>Pada hari pentas, lagu mengalun dengan indah. Ketika nada sol berbunyi tepat pada waktunya, Tegar tersenyum.</p>
+    `;
+
+    const TEKS_7 = `
+      <div class="stimulus-judul">Setiap Tetes Berharga</div>
+      <div class="ilustrasi-wrap">
+        <svg viewBox="0 0 420 155" width="380">
+          <rect x="0" y="0" width="420" height="155" fill="#f8fafc"/>
+          <!-- Sun -->
+          <circle cx="360" cy="36" r="20" fill="#facc15"/>
+          <!-- Faucet -->
+          <rect x="20" y="34" width="100" height="14" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="64" y="12" width="12" height="22" fill="#0f172a"/>
+          <rect x="106" y="48" width="14" height="14" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+          <!-- Water stream -->
+          <rect x="109" y="62" width="8" height="36" fill="#60a5fa"/>
+          <!-- Bucket -->
+          <polygon points="82,92 158,92 146,142 94,142" fill="#3b82f6" stroke="#0f172a" stroke-width="1.8"/>
+          <!-- Overflow drops -->
+          <circle cx="72" cy="100" r="4" fill="#3b82f6"/><circle cx="66" cy="114" r="4" fill="#3b82f6"/><circle cx="62" cy="128" r="4" fill="#3b82f6"/>
+          <circle cx="168" cy="100" r="4" fill="#3b82f6"/><circle cx="174" cy="114" r="4" fill="#3b82f6"/><circle cx="178" cy="128" r="4" fill="#3b82f6"/>
+          <!-- Puddle -->
+          <rect x="52" y="142" width="145" height="6" rx="3" fill="#60a5fa"/>
+          <!-- Soap box -->
+          <rect x="255" y="76" width="110" height="58" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="310" y="111" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">SABUN</text>
+        </svg>
+      </div>
+      <p>Air bersih kita gunakan setiap hari untuk minum, memasak, mandi, dan mencuci. Meskipun sebagian besar permukaan Bumi tertutup air, sebagian besar air itu adalah air laut yang asin. Air tawar yang mudah dimanfaatkan jumlahnya terbatas. Oleh sebab itu, air perlu digunakan dengan bijak.</p>
+      <p>Air di Bumi terus berputar. Panas matahari membuat air laut, sungai, dan danau menguap. Uap air naik, mendingin, lalu membentuk awan. Ketika butiran air di awan sudah berat, turunlah hujan. Sebagian air hujan mengalir ke sungai dan sebagian meresap ke dalam tanah. Walaupun air terus berputar, air bersih tidak selalu tersedia di setiap tempat dan setiap waktu. Pada musim kemarau, sumur di beberapa daerah mengering. Warga harus berjalan jauh atau menunggu kiriman air. Air yang tercemar pun memerlukan biaya dan waktu untuk dibersihkan.</p>
+      <p>Menghemat air dapat dimulai dari kebiasaan sederhana. Tutup keran ketika menggosok gigi atau menyabuni tangan. Gunakan gayung atau gelas seperlunya. Jangan biarkan ember terisi sampai meluap. Jika ada keran atau pipa yang bocor, segera beri tahu orang dewasa agar diperbaiki. Tetesan kecil yang terus-menerus dapat membuang banyak air.</p>
+      <p>Di rumah, banyak air terbuang tanpa disadari. Sebagai contoh, keran yang dibiarkan terbuka selama menyikat gigi mengalirkan air yang sebenarnya tidak dipakai. Mandi dengan menyiram tubuh berulang-ulang juga menghabiskan banyak air. Saat mencuci piring, buang dahulu sisa makanan, sabuni semua peralatan dengan keran tertutup, baru kemudian bilas. Kendaraan lebih hemat dicuci menggunakan ember dan lap daripada disiram terus dengan selang. Waktu menyiram tanaman pun perlu diperhatikan. Pagi atau sore hari lebih baik karena air tidak cepat menguap.</p>
+      <p>Air bekas mencuci beras atau sayur masih dapat dimanfaatkan untuk menyiram tanaman. Air hujan juga dapat ditampung untuk membersihkan halaman. Akan tetapi, wadah penampung harus ditutup agar tidak menjadi tempat nyamuk berkembang biak.</p>
+      <p>Selain dihemat, sumber air perlu dijaga. Kita tidak boleh membuang sampah atau minyak bekas ke sungai. Menanam dan merawat pohon membantu tanah menyimpan air hujan. Dengan kebiasaan baik tersebut, persediaan air bersih dapat terjaga untuk masa mendatang.</p>
+      <p>Sekolah juga dapat menjadi tempat belajar menjaga air. Siswa dapat membuat jadwal petugas yang memeriksa keran setelah jam istirahat. Poster pengingat dapat ditempel di dekat tempat cuci tangan. Jika setiap orang menghemat sedikit saja setiap hari, jumlah air yang terselamatkan akan sangat banyak. Menghemat bukan berarti tidak boleh memakai air, melainkan memakainya sesuai kebutuhan.</p>
+    `;
+
+    const TEKS_8 = `
+      <div class="stimulus-judul">Layang-Layang dari Kakek</div>
+      <p>Liburan kali ini Bayu menginap di rumah Kakek. Ia membawa uang untuk membeli layang-layang bergambar burung elang yang dijual di dekat lapangan. Akan tetapi, sesampai di sana, lapak penjualnya tutup.</p>
+      <p>Bayu berdiri lama di depan lapak itu. Sudah berhari-hari ia membayangkan burung elang berwarna cokelat keemasan terbang paling tinggi di antara layang-layang anak desa. Anak-anak lain sudah berlarian di lapangan sambil menarik benang. Bayu hanya bisa memandangi mereka. Ia menendang kerikil dan berjalan pulang dengan wajah cemberut. Kakek yang sedang menyapu halaman segera mengetahui ada yang tidak beres.</p>
+      <p>"Kita buat sendiri saja," ajak Kakek. Bayu mengangkat bahu. Menurutnya, layang-layang buatan sendiri pasti tidak sebagus yang dijual. Meskipun begitu, ia tetap duduk di samping Kakek.</p>
+      <p>Kakek mengajaknya ke kebun belakang. Di sana mereka memilih sebatang bambu yang sudah tua dan kering. Menurut Kakek, bambu yang masih muda mudah melengkung sehingga rangkanya tidak seimbang. Dari lemari tua, Nenek mengeluarkan kertas minyak, lem, dan segulung benang. "Waktu seusiamu, kakekmu ini membuat layang-layang dari kertas bekas," kata Nenek sambil tersenyum. Bayu mulai penasaran.</p>
+      <p>Kakek meraut bilah bambu dengan hati-hati. Bayu bertugas menempelkan kertas. Kertas pertama robek karena ia terburu-buru. Layang-layang mereka juga sempat menukik ke tanah dua kali. "Coba perhatikan. Sisi kiri lebih berat daripada sisi kanan," kata Kakek. Mereka memperbaiki rangkanya, lalu mencoba lagi.</p>
+      <p>Matahari makin condong ke barat. Bayu duduk di rumput dengan bahu lemas. "Sudah, Kek. Memang tidak akan bisa," katanya. Kakek tidak membantah. Ia hanya menyodorkan layang-layang itu dan menimangnya pelan di atas telunjuk. Bilahnya miring ke kiri. Kakek lalu meminta Bayu sendiri yang meraut sedikit bagian yang tebal. Dengan hati-hati, Bayu menipiskannya, menimang lagi, lalu meraut sekali lagi sampai keduanya seimbang.</p>
+      <p>Pada percobaan ketiga, angin sore mengangkat layang-layang itu tinggi-tinggi. Bayu melompat kegirangan. Ekor kertas berwarna merah meliuk-liuk di langit.</p>
+      <p>Beberapa anak mendekat dan bertanya di mana Bayu membelinya. Dengan dada membusung, ia menjawab bahwa layang-layang itu dibuatnya bersama Kakek. Ia bahkan menunjukkan cara mengikat tali agar tidak mudah lepas. Tangannya masih lengket oleh lem dan telunjuknya sedikit tergores, tetapi ia tidak memedulikannya.</p>
+      <p>"Kek, ini lebih bagus daripada yang elang!" serunya. Malam harinya, Bayu meminta diajari meraut bambu. Ia ingin membuat satu lagi untuk adiknya di rumah.</p>
+    `;
+
+    const TEKS_9 = `
+      <div class="stimulus-judul">Janji Sang Juara Cerdas Cermat</div>
+      <p>Seminggu lagi, kelas VI akan memilih regu cerdas cermat. Fikri mengangkat tangan paling tinggi.</p>
+      <div class="dialog-line"><strong>Bu Guru:</strong> "Anak-anak, sekolah kita akan mengikuti lomba cerdas cermat. Kita memerlukan tiga orang yang mau berlatih dengan tekun."</div>
+      <div class="dialog-line"><strong>Fikri:</strong> "Pilih saja aku. Semua pelajaran sudah aku kuasai. Tidak perlu belajar lagi."</div>
+      <div class="dialog-line"><strong>Ayu:</strong> "Kita latihan soal nanti sore, ya, Fik."</div>
+      <div class="dialog-line"><strong>Fikri:</strong> "Latihan itu untuk yang belum pintar. Aku mau main gim saja."</div>
+      <p style="margin-top:10px;">Selama seminggu, Ayu dan Gani berkumpul di perpustakaan sepulang sekolah. Mereka membuat kartu pertanyaan dan bergantian membacakannya. Gani beberapa kali salah menyebut tahapan daur air, lalu mencatatnya di buku kecil. Dari jendela, Fikri melambaikan tangan sambil memamerkan gimnya. "Kasihan, masih menghafal," katanya sambil tertawa. Di rumah pun ia tidak membuka buku sama sekali.</p>
+      <p>Pada hari seleksi, Bu Guru mengajukan pertanyaan tentang daur air. Fikri menekan bel dengan cepat, tetapi ia hanya terdiam. Dua pertanyaan berikutnya pun tidak dapat dijawabnya. Sementara itu, Gani yang pendiam menjawab dengan tenang.</p>
+      <p>Papan nilai menunjukkan angka nol di samping nama Fikri. Suara bisik-bisik mulai terdengar. Telinganya panas dan telapak tangannya berkeringat. Ketika seleksi selesai, ia tidak segera keluar. Ia duduk sendiri di bangku paling belakang sambil pura-pura merapikan tas.</p>
+      <div class="dialog-line"><strong>Beni:</strong> "Tong kosong nyaring bunyinya."</div>
+      <div class="dialog-line"><strong>Ayu:</strong> "Sudah, Ben. Jangan mengejek. Fik, kamu masih bisa belajar bersama kami."</div>
+      <div class="dialog-line"><strong>Fikri:</strong> "Aku malu. Kemarin aku banyak bicara, ternyata tidak tahu apa-apa."</div>
+      <div class="dialog-line"><strong>Gani:</strong> "Aku juga sering salah saat latihan. Karena itu, aku mengulang pelajaran setiap malam."</div>
+      <div class="dialog-line"><strong>Fikri:</strong> "Bolehkah aku ikut latihan besok? Walaupun tidak terpilih, aku ingin belajar."</div>
+      <p style="margin-top:10px;">Sejak hari itu, Fikri datang membawa buku catatan. Ia lebih banyak menyimak dan bertanya. Gani mengajarinya cara membuat ringkasan bergambar. Ayu meminjamkan kartu pertanyaannya. Beni pun meminta maaf karena telah mengejek. Pada akhir bulan, Fikri hanya menjadi pemain cadangan. Ia tidak mengeluh. Ia justru menyiapkan soal-soal latihan untuk regu utama dan ikut bersorak paling keras saat mereka tampil.</p>
+    `;
+
+    const TEKS_10 = `
+      <div class="stimulus-judul">Murid Baru di Bengkel Kayu</div>
+      <p>Sepulang sekolah, Ardi sering singgah di bengkel Pak Marto. Di sana, aroma kayu jati memenuhi udara. Serutan kayu bertebaran di lantai. Pak Marto menghaluskan papan dengan ketam, membuat lubang sambungan dengan pahat, lalu merangkainya menjadi kursi.</p>
+      <p>Pak Marto sudah lebih dari tiga puluh tahun menjadi tukang kayu. Rambutnya memutih dan telapak tangannya kasar. Ia hafal perbedaan jenis kayu hanya dari bau dan seratnya. Setiap pesanan dikerjakannya tanpa terburu-buru. Sebelum menyerahkan kursi kepada pembeli, ia selalu mendudukinya, menggoyangkannya, dan meraba setiap sudut. Ardi suka duduk di atas peti sambil memperhatikan. Menurutnya, pekerjaan itu tampak mudah sekali.</p>
+      <p>Suatu hari, Ardi meminta diajari membuat rak buku kecil. "Boleh, tetapi ukur dulu kayunya dua kali sebelum dipotong," pesan Pak Marto. Ardi menganggap pesan itu terlalu merepotkan. Ia langsung menggergaji. Akibatnya, dua papan rak tidak sama panjang dan raknya miring.</p>
+      <p>Ia mencoba menutupi selisih panjang papan dengan memukulkan lebih banyak paku. Papan itu justru retak. Rak yang dibayangkannya akan dipenuhi buku cerita kini bahkan tidak dapat berdiri. Padahal, ia sudah berjanji kepada ibunya akan memberikan rak itu minggu depan. Ardi merasa dadanya sesak. "Kayunya yang jelek!" teriaknya.</p>
+      <p>Ardi melempar penggaris dan hendak pulang. Pak Marto tidak marah. Ia mengambil kursi tua dari sudut bengkel. "Kursi pertama buatan Bapak juga pincang," katanya sambil tertawa. Kursi itu sengaja disimpan sebagai pengingat.</p>
+      <p>"Lihat kaki kursi ini. Waktu itu Bapak juga merasa sudah pandai, jadi tidak mau mengukur ulang," lanjut Pak Marto. Guru Pak Marto menyuruhnya menyimpan kursi tersebut. Setiap kali ingin terburu-buru, ia memandanginya. Ardi meraba kaki kursi yang lebih pendek. Sulit baginya membayangkan Pak Marto pernah membuat kesalahan seperti itu.</p>
+      <p>Ardi terdiam. Ia memungut penggarisnya, mengukur papan baru dengan teliti, lalu memeriksanya sekali lagi. Ketika ada bagian yang kasar, ia mengampelasnya dengan sabar. Seminggu kemudian, rak itu berdiri tegak. Ardi memberikannya kepada ibunya.</p>
+      <p>Ibunya meletakkan rak itu di ruang tengah dan menyusun buku-buku Ardi di atasnya. Setiap tamu yang datang diberi tahu bahwa rak tersebut buatan anaknya. Ardi tersipu. Sore berikutnya, ia kembali ke bengkel untuk membantu menyapu serutan kayu. Kali ini, ia memperhatikan Pak Marto bekerja dengan pandangan yang berbeda.</p>
+    `;
+
+    const TEKS_11 = `
+      <div class="stimulus-judul">Garis Akhir</div>
+      <p>Dina terpilih mewakili sekolah dalam lomba lari tingkat kecamatan. Setiap pagi ia berlatih mengelilingi lapangan desa. Sepatunya sudah tipis, tetapi ia tidak mengeluh. Lawan terberatnya adalah Sasa dari sekolah sebelah.</p>
+      <p>Ayah Dina bekerja sebagai buruh tani dan belum dapat membelikan sepatu baru. Ibunya menambal bagian depan sepatu itu dengan jahitan rapat. Pak Guru melatihnya mengatur napas agar tidak kehabisan tenaga di tengah lintasan. Kadang-kadang kakinya pegal sampai ia sulit menaiki tangga. Namun, setiap kali ingin berhenti, ia teringat piala yang ingin dipajangnya di lemari sekolah. Sudah lima tahun sekolahnya tidak pernah membawa pulang juara.</p>
+      <p>Pada hari lomba, peluit berbunyi nyaring. Dina melesat di urutan kedua, tepat di belakang Sasa. Dina mengikuti langkah Sasa dengan sabar. Matahari terasa terik dan keringat mengalir ke matanya. Teman-temannya melambaikan bendera kertas di tepi lintasan. Pada tikungan terakhir, jarak keduanya tinggal dua langkah. Dina menyimpan sisa tenaganya untuk berlari sekencang mungkin di ujung lintasan.</p>
+      <p>Seratus meter menjelang garis akhir, Sasa tersandung dan jatuh. Lututnya berdarah.</p>
+      <p>Jalan menuju kemenangan terbuka lebar. Penonton berteriak, "Terus, Dina!" Namun, langkah Dina melambat. Ia berbalik, membantu Sasa berdiri, dan memanggil petugas kesehatan. Pelari lain melewati mereka. Dina akhirnya tiba di urutan kelima.</p>
+      <p>"Mengapa kamu berhenti? Kamu bisa juara," bisik Sasa sambil menahan sakit. "Juara masih bisa dikejar tahun depan. Lututmu harus diobati sekarang," jawab Dina. Ia memapah Sasa ke tepi lintasan sampai petugas datang membawa kotak obat. Setelah itu, barulah ia berlari lagi. Sebagian penonton kecewa, tetapi sebagian lainnya berdiri dan bertepuk tangan.</p>
+      <p>Di pinggir lapangan, Dina menunduk. "Maaf, Pak, saya tidak membawa piala," katanya. Pak Guru menepuk bahunya. "Hari ini kamu membawa sesuatu yang membuat Bapak lebih bangga," jawab beliau. Sore itu, Sasa datang bersama ibunya untuk mengucapkan terima kasih. Kedua anak itu berjanji akan berlatih bersama.</p>
+      <p>Pada upacara hari Senin, kepala sekolah menceritakan peristiwa itu di depan seluruh siswa. Tidak ada piala baru di lemari sekolah. Meskipun demikian, Dina melangkah ke kelas dengan kepala tegak. Keesokan paginya, ia sudah kembali berlari mengelilingi lapangan desa, kali ini bersama seorang sahabat.</p>
+    `;
+
+    function flowHtml(items) {
+      return `<div class="flow-row">${items.map(x => `<span class="flow-box">${x}</span>`).join("<span>&rarr;</span>")}</div>`;
+    }
+
+    const BANK_SOAL = [
+      { nomor: 1, tipe: "pg", stimulus: TEKS_1, pertanyaan: "Bagan alur manakah yang sesuai dengan cara kerja bank sampah?", opsi: { A: flowHtml(["Memilah","Menimbang","Membawa","Mencatat"]), B: flowHtml(["Membawa","Memilah","Menimbang","Mencatat"]), C: flowHtml(["Memilah","Membawa","Mencatat","Menimbang"]), D: flowHtml(["Memilah","Membawa","Menimbang","Mencatat"]) }, kunci: "D" },
+      { nomor: 2, tipe: "mcma", stimulus: TEKS_1, pertanyaan: 'Mengapa tumpukan barang bekas disebut "ladang emas" oleh warga?', opsi: { A: "Barang bekas dapat ditabung dan menghasilkan uang.", B: "Barang bekas itu berisi perhiasan emas.", C: "Sesuatu yang dahulu dianggap tidak berguna kini memberi keuntungan." }, kunci: ["A", "C"] },
+      { nomor: 3, tipe: "tabel", stimulus: TEKS_1, pertanyaan: 'Judul teks tersebut adalah "Cara-Cara Cerdik Warga Indonesia Mengelola Sampah". Benarkah penilaian berikut?', kolomLabel: ["Benar", "Salah"], pernyataan: ["Judul kurang tepat karena teks hanya menceritakan warga satu desa.", "Judul akan lebih tepat jika teks membahas cara warga dari berbagai daerah.", "Judul sudah tepat karena semua warga Indonesia memiliki bank sampah yang sama."], kunci: ["K1", "K1", "K2"] },
+      { nomor: 4, tipe: "mcma", stimulus: TEKS_2, pertanyaan: "Hal apa saja yang mendukung kesimpulan bahwa berjualan di tepi jalan menimbulkan masalah?", opsi: { A: "Pemuda desa membantu mengangkut meja.", B: "Kendaraan sulit lewat karena pembeli berdiri di jalan.", C: "Dagangan terkena lumpur saat hujan." }, kunci: ["B", "C"] },
+      { nomor: 5, tipe: "tabel", stimulus: TEKS_2, pertanyaan: "Bagaimana keadaan pedagang sebelum dan sesudah pasar dipindahkan?", kolomLabel: ["Sebelum", "Sesudah"], pernyataan: ["Dagangan digelar di atas terpal di tepi jalan.", "Tersedia tempat cuci tangan di dekat pintu masuk.", "Pembeli berbelanja tanpa takut tertabrak."], kunci: ["K1", "K2", "K2"] },
+      { nomor: 6, tipe: "mcma", stimulus: TEKS_3, pertanyaan: "Nilai apa saja yang dapat diteladani dari percakapan tersebut?", opsi: { A: "Bekerja sama sesuai kemampuan masing-masing.", B: "Berani mengakui kesalahan dan meminta maaf.", C: "Menyerahkan semua tugas kepada teman yang paling pandai." }, kunci: ["A", "B"] },
+      { nomor: 7, tipe: "pg", stimulus: TEKS_3, pertanyaan: "Makna ungkapan <em>besar kepala</em> pada ucapan Doni adalah ....", opsi: { A: "pandai berpikir", B: "keras kemauan", C: "sombong", D: "mudah marah" }, kunci: "C" },
+      { nomor: 8, tipe: "tabel", stimulus: TEKS_3, pertanyaan: "Kelasmu akan menghias ruang untuk lomba. Sesuaikah tindakan berikut dengan pelajaran dari cerita?", kolomLabel: ["Sesuai", "Tidak Sesuai"], pernyataan: ["Membagi tugas kepada setiap anggota.", "Menghargai teman yang membantu dengan cara berbeda.", "Mengerjakan sendiri agar mendapat pujian."], kunci: ["K1", "K1", "K2"] },
+      { nomor: 9, tipe: "pg", stimulus: TEKS_4, pertanyaan: "Mengapa lampu terang tidak boleh dinyalakan di pantai pada malam hari?", opsi: { A: "Tukik dapat salah arah.", B: "Induk penyu akan memakan telurnya.", C: "Perahu nelayan tidak dapat bersandar.", D: "Pasir pantai menjadi terlalu panas." }, kunci: "A" },
+      { nomor: 10, tipe: "mcma", stimulus: TEKS_4, pertanyaan: "Apa saja yang membuat Nisa tidak lagi merasa sepi?", opsi: { A: "Duduk sendirian di teras setiap sore.", B: "Berkenalan dengan Laras dan Bagas.", C: "Memiliki kegiatan membersihkan pantai bersama." }, kunci: ["B", "C"] },
+      { nomor: 11, tipe: "pg", stimulus: TEKS_5, pertanyaan: "Di manakah Lili menemukan bunga-bunga kecil berwarna putih?", opsi: { A: "Di kebun bunga matahari.", B: "Di balik semak dekat pagar.", C: "Di dalam sarang Ratu.", D: "Di tepi kolam taman." }, kunci: "B" },
+      { nomor: 12, tipe: "mcma", stimulus: TEKS_5, pertanyaan: "Pernyataan mana saja yang sesuai dengan tokoh Lili?", opsi: { A: "Sayapnya paling pendek di antara semua lebah.", B: "Ia mengumpulkan nektar dari pagi hingga sore.", C: "Ia mampu terbang paling jauh." }, kunci: ["A", "B"] },
+      { nomor: 13, tipe: "pg", stimulus: TEKS_6, pertanyaan: "Bagaimana cara memainkan angklung?", opsi: { A: "Dipukul.", B: "Ditiup.", C: "Dipetik.", D: "Digoyangkan." }, kunci: "D" },
+      { nomor: 14, tipe: "mcma", stimulus: TEKS_6, pertanyaan: "Kesimpulan mana saja yang tepat tentang cerita tersebut?", opsi: { A: "Tegar akhirnya memahami bahwa perannya penting.", B: "Bu Wening menegur dengan bijaksana.", C: "Teman-teman Tegar meminta ia berhenti bermain angklung." }, kunci: ["A", "B"] },
+      { nomor: 15, tipe: "pg", stimulus: TEKS_6, pertanyaan: "Kamu mendapat tugas kecil dalam upacara, yaitu merapikan barisan. Sikap yang sesuai dengan pelajaran dari cerita adalah ....", opsi: { A: "menolak karena tugas itu tidak terlihat penonton", B: "menjalankannya dengan sungguh-sungguh karena setiap peran penting", C: "meminta teman menggantikan tanpa memberi tahu guru", D: "mengerjakannya hanya jika diawasi" }, kunci: "B" },
+      { nomor: 16, tipe: "pg", stimulus: TEKS_7, pertanyaan: "Ide pokok keseluruhan teks tersebut adalah ....", opsi: { A: "air laut rasanya asin", B: "cara menampung air hujan", C: "air bersih perlu dihemat dan dijaga", D: "pohon membantu menyimpan air" }, kunci: "C" },
+      { nomor: 17, tipe: "pg", stimulus: TEKS_7, pertanyaan: "Apa yang dapat terjadi jika wadah penampung air hujan dibiarkan terbuka?", opsi: { A: "Nyamuk dapat berkembang biak.", B: "Air hujan menjadi asin.", C: "Tanaman tidak dapat disiram.", D: "Pipa rumah menjadi bocor." }, kunci: "A" },
+      { nomor: 18, tipe: "mcma", stimulus: TEKS_7, pertanyaan: "Bagian ilustrasi mana yang tidak sesuai dengan ajakan dalam teks?", opsi: { A: "Keran dibiarkan mengalir.", B: "Ada kotak sabun di dekat ember.", C: "Air dalam ember meluap." }, kunci: ["A", "C"] },
+      { nomor: 19, tipe: "pg", stimulus: TEKS_8, pertanyaan: "Apa tugas Bayu saat membuat layang-layang?", opsi: { A: "Meraut bambu.", B: "Menempelkan kertas.", C: "Membeli benang.", D: "Melukis burung elang." }, kunci: "B" },
+      { nomor: 20, tipe: "pg", stimulus: TEKS_8, pertanyaan: "Bagaimana perasaan Bayu ketika layang-layang berhasil terbang?", opsi: { A: "Cemas.", B: "Heran dan takut.", C: "Gembira dan bangga.", D: "Kesal." }, kunci: "C" },
+      { nomor: 21, tipe: "mcma", stimulus: TEKS_8, pertanyaan: "Hasil karya pertamamu gagal. Berdasarkan cerita, apa yang sebaiknya kamu lakukan?", opsi: { A: "Mencari tahu penyebab kegagalannya.", B: "Segera membuangnya dan berhenti mencoba.", C: "Memperbaikinya, lalu mencoba lagi." }, kunci: ["A", "C"] },
+      { nomor: 22, tipe: "pg", stimulus: TEKS_9, pertanyaan: "Peribahasa <em>tong kosong nyaring bunyinya</em> yang diucapkan Beni bermakna ....", opsi: { A: "orang yang banyak bicara tetapi kurang ilmunya", B: "orang pendiam yang berbahaya", C: "barang kosong yang tidak berguna", D: "orang yang suaranya sangat merdu" }, kunci: "A" },
+      { nomor: 23, tipe: "pg", stimulus: TEKS_9, pertanyaan: "Bagaimana perubahan Fikri setelah seleksi?", opsi: { A: "Dari pendiam menjadi suka membual.", B: "Dari rajin menjadi malas.", C: "Dari ramah menjadi pemarah.", D: "Dari sombong menjadi mau belajar dan menyimak." }, kunci: "D" },
+      { nomor: 24, tipe: "tabel", stimulus: TEKS_9, pertanyaan: "Manakah sikap dalam cerita yang patut kamu teladani? Tentukan Benar atau Salah.", kolomLabel: ["Benar", "Salah"], pernyataan: ["Mengulang pelajaran secara teratur seperti Gani.", "Mengejek teman yang gagal seperti Beni.", "Mengajak teman belajar bersama seperti Ayu."], kunci: ["K1", "K2", "K1"] },
+      { nomor: 25, tipe: "mcma", stimulus: TEKS_10, pertanyaan: "Kata apa saja dalam teks yang merupakan nama alat tukang kayu?", opsi: { A: "Serutan.", B: "Ketam.", C: "Pahat." }, kunci: ["B", "C"] },
+      { nomor: 26, tipe: "pg", stimulus: TEKS_10, pertanyaan: "Bagaimana sikap Ardi setelah melihat kursi tua Pak Marto?", opsi: { A: "Makin terburu-buru.", B: "Menjadi teliti dan sabar.", C: "Berhenti datang ke bengkel.", D: "Meminta Pak Marto membuatkan rak." }, kunci: "B" },
+      { nomor: 27, tipe: "tabel", stimulus: TEKS_10, pertanyaan: "Sesuaikah tanggapan pembaca berikut dengan isi cerita?", kolomLabel: ["Sesuai", "Tidak Sesuai"], pernyataan: ['"Aku tersentuh karena Pak Marto menyemangati Ardi dengan cerita kegagalannya."', '"Aku lega karena Ardi akhirnya berhasil membuat rak."', '"Aku geram karena Pak Marto membentak Ardi."'], kunci: ["K1", "K1", "K2"] },
+      { nomor: 28, tipe: "pg", stimulus: TEKS_11, pertanyaan: "Di urutan keberapa Dina akhirnya tiba?", opsi: { A: "Pertama.", B: "Kedua.", C: "Ketiga.", D: "Kelima." }, kunci: "D" },
+      { nomor: 29, tipe: "pg", stimulus: TEKS_11, pertanyaan: "Watak Dina yang paling menonjol dalam cerita adalah ....", opsi: { A: "ambisius, karena ingin menang dengan segala cara", B: "peduli, karena menolong lawan yang jatuh", C: "pemalu, karena menunduk di pinggir lapangan", D: "ceroboh, karena memakai sepatu tipis" }, kunci: "B" },
+      { nomor: 30, tipe: "tabel", stimulus: TEKS_11, pertanyaan: "Setujukah kamu bahwa perasaan berikut wajar muncul setelah membaca cerita tersebut?", kolomLabel: ["Setuju", "Tidak Setuju"], pernyataan: ["Terharu melihat Dina menolong Sasa.", "Senang karena Sasa dan Dina akhirnya bersahabat.", "Kecewa karena Pak Guru memarahi Dina."], kunci: ["K1", "K1", "K2"] }
+    ];
+
+    let indexAktif = 0;
+    let sisaDetik = DURASI_DETIK;
+    let timerInterval = null;
+    let sudahKirim = false;
+
+    const jawabanSiswa = Array(BANK_SOAL.length).fill(null);
+    const statusRagu = Array(BANK_SOAL.length).fill(false);
+
+    const loginCard = document.getElementById("loginCard");
+    const examCard = document.getElementById("examCard");
+    const resultCard = document.getElementById("resultCard");
+    const soalBodyBox = document.getElementById("soalBodyBox");
+    const panelKiri = document.getElementById("panelKiri");
+    const panelKanan = document.getElementById("panelKanan");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const chkRagu = document.getElementById("chkRagu");
+
+    function formatTimerHMS(totalDetik) {
+      const jam = String(Math.floor(totalDetik / 3600)).padStart(2, "0");
+      const menit = String(Math.floor((totalDetik % 3600) / 60)).padStart(2, "0");
+      const detik = String(totalDetik % 60).padStart(2, "0");
+      return `${jam}:${menit}:${detik}`;
+    }
+
+    function mulaiTimer() {
+      document.getElementById("timerText").textContent = formatTimerHMS(sisaDetik);
+      timerInterval = setInterval(() => {
+        sisaDetik--;
+        document.getElementById("timerText").textContent = formatTimerHMS(sisaDetik);
+        if (sisaDetik <= 0) {
+          clearInterval(timerInterval);
+          selesaikanUjian(true);
+        }
+      }, 1000);
+    }
+
+    function isSoalTerjawab(idx) {
+      const soal = BANK_SOAL[idx];
+      const jwb = jawabanSiswa[idx];
+      if (soal.tipe === "tabel") {
+        return Array.isArray(jwb) && jwb.length === soal.pernyataan.length && jwb.every(v => v === "K1" || v === "K2");
+      }
+      if (soal.tipe === "mcma") {
+        return Array.isArray(jwb) && jwb.length > 0;
+      }
+      return typeof jwb === "string" && jwb !== "";
+    }
+
+    function renderSoalAktif() {
+      const soal = BANK_SOAL[indexAktif];
+      document.getElementById("labelNomorSoal").textContent = `Soal nomor ${soal.nomor}`;
+
+      if (soal.stimulus && soal.stimulus.trim() !== "") {
+        soalBodyBox.classList.remove("single-col");
+        panelKiri.classList.remove("hidden");
+        panelKiri.innerHTML = soal.stimulus;
+        panelKiri.scrollTop = 0;
+      } else {
+        soalBodyBox.classList.add("single-col");
+        panelKiri.classList.add("hidden");
+        panelKiri.innerHTML = "";
+      }
+
+      if (soal.tipe === "tabel") {
+        const jwbSekarang = Array.isArray(jawabanSiswa[indexAktif]) ? jawabanSiswa[indexAktif] : [];
+        const label1 = (soal.kolomLabel && soal.kolomLabel[0]) || "Benar";
+        const label2 = (soal.kolomLabel && soal.kolomLabel[1]) || "Salah";
+
+        panelKanan.innerHTML = `
+          <div style="font-weight: 600; margin-bottom: 12px;">${soal.pertanyaan}</div>
+          <table class="tka-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">Pernyataan</th>
+                <th>${label1}</th>
+                <th>${label2}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${soal.pernyataan.map((teks, rIdx) => `
+                <tr>
+                  <td>${teks}</td>
+                  <td class="radio-cell">
+                    <input type="radio" name="tbl_${soal.nomor}_${rIdx}" value="K1"
+                      ${jwbSekarang[rIdx] === "K1" ? "checked" : ""}
+                      onchange="simpanJawabanTabel(${rIdx}, 'K1')" />
+                  </td>
+                  <td class="radio-cell">
+                    <input type="radio" name="tbl_${soal.nomor}_${rIdx}" value="K2"
+                      ${jwbSekarang[rIdx] === "K2" ? "checked" : ""}
+                      onchange="simpanJawabanTabel(${rIdx}, 'K2')" />
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      } else if (soal.tipe === "mcma") {
+        const jwbSekarang = Array.isArray(jawabanSiswa[indexAktif]) ? jawabanSiswa[indexAktif] : [];
+        panelKanan.innerHTML = `
+          <div style="font-weight: 600; margin-bottom: 6px;">${soal.pertanyaan}</div>
+          <div class="hint-mcma">Beri tanda centang pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.</div>
+          <div class="opsi-list">
+            ${Object.keys(soal.opsi).map(huruf => `
+              <label class="opsi-item">
+                <input type="checkbox" name="mcma_${soal.nomor}" value="${huruf}"
+                  ${jwbSekarang.includes(huruf) ? "checked" : ""}
+                  onchange="simpanJawabanMCMA('${huruf}', this.checked)" />
+                <div style="width:100%;"><strong>${huruf}.</strong> ${soal.opsi[huruf]}</div>
+              </label>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        const jwbSekarang = jawabanSiswa[indexAktif] || "";
+        panelKanan.innerHTML = `
+          <div style="font-weight: 600; margin-bottom: 14px;">${soal.pertanyaan}</div>
+          <div class="opsi-list">
+            ${Object.keys(soal.opsi).map(huruf => `
+              <label class="opsi-item">
+                <input type="radio" name="pg_${soal.nomor}" value="${huruf}"
+                  ${jwbSekarang === huruf ? "checked" : ""}
+                  onchange="simpanJawabanPG('${huruf}')" />
+                <div style="width:100%;"><strong>${huruf}.</strong> ${soal.opsi[huruf]}</div>
+              </label>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      panelKanan.scrollTop = 0;
+      btnPrev.disabled = indexAktif === 0;
+      chkRagu.checked = statusRagu[indexAktif];
+
+      if (indexAktif === BANK_SOAL.length - 1) {
+        btnNext.textContent = "Selesai & Kirim ✓";
+        btnNext.classList.remove("btn-next");
+        btnNext.classList.add("btn-finish");
+      } else {
+        btnNext.innerHTML = "Soal berikutnya &#9654;";
+        btnNext.classList.remove("btn-finish");
+        btnNext.classList.add("btn-next");
+      }
+    }
+
+    window.simpanJawabanPG = function(huruf) { jawabanSiswa[indexAktif] = huruf; };
+    window.simpanJawabanMCMA = function(huruf, tercentang) {
+      let arr = Array.isArray(jawabanSiswa[indexAktif]) ? [...jawabanSiswa[indexAktif]] : [];
+      if (tercentang) { if (!arr.includes(huruf)) arr.push(huruf); }
+      else { arr = arr.filter(item => item !== huruf); }
+      jawabanSiswa[indexAktif] = arr;
+    };
+    window.simpanJawabanTabel = function(barisIdx, nilai) {
+      const soal = BANK_SOAL[indexAktif];
+      if (!Array.isArray(jawabanSiswa[indexAktif])) jawabanSiswa[indexAktif] = Array(soal.pernyataan.length).fill("");
+      jawabanSiswa[indexAktif][barisIdx] = nilai;
+    };
+
+    function renderGridDaftarSoal() {
+      const grid = document.getElementById("gridNomorSoal");
+      grid.innerHTML = BANK_SOAL.map((s, idx) => {
+        const kelas = ["num-tile"];
+        if (idx === indexAktif) kelas.push("current");
+        if (statusRagu[idx]) kelas.push("ragu");
+        else if (isSoalTerjawab(idx)) kelas.push("answered");
+        return `<button type="button" class="${kelas.join(" ")}" onclick="lompatKeSoal(${idx})">${s.nomor}</button>`;
+      }).join("");
+    }
+
+    window.lompatKeSoal = function(idx) {
+      indexAktif = idx;
+      renderSoalAktif();
+      document.getElementById("modalDaftar").classList.add("hidden");
+    };
+
+    async function selesaikanUjian(otomatis = false) {
+      if (sudahKirim) return;
+      if (!otomatis) {
+        const belumDijawab = BANK_SOAL.filter((_, idx) => !isSoalTerjawab(idx)).length;
+        const pesanKonfirmasi = belumDijawab > 0
+          ? `Masih ada ${belumDijawab} soal yang belum lengkap dijawab. Yakin ingin mengakhiri Try Out dan mengirim jawaban?`
+          : "Yakin ingin menyelesaikan Try Out dan mengirim jawaban?";
+        if (!confirm(pesanKonfirmasi)) return;
+      }
+
+      sudahKirim = true;
+      clearInterval(timerInterval);
+      btnNext.disabled = true;
+
+      let totalSkorButir = 0;
+      const detailSoal = BANK_SOAL.map((soal, idx) => {
+        const jwb = jawabanSiswa[idx];
+        let poinSoal = 0;
+        if (soal.tipe === "tabel") {
+          if (Array.isArray(jwb) && soal.kunci.length > 0) {
+            let barisBenar = 0;
+            soal.kunci.forEach((k, i) => { if (jwb[i] === k) barisBenar++; });
+            poinSoal = Number((barisBenar / soal.kunci.length).toFixed(2));
+          }
+        } else if (soal.tipe === "mcma") {
+          const dipilih = Array.isArray(jwb) ? jwb : [];
+          const benarDipilih = dipilih.filter(v => soal.kunci.includes(v)).length;
+          const salahDipilih = dipilih.filter(v => !soal.kunci.includes(v)).length;
+          const skorMentah = (benarDipilih - salahDipilih) / soal.kunci.length;
+          poinSoal = skorMentah > 0 ? Number(skorMentah.toFixed(2)) : 0;
+        } else {
+          poinSoal = jwb === soal.kunci ? 1 : 0;
+        }
+        totalSkorButir += poinSoal;
+        return poinSoal;
+      });
+
+      const jmlBenar = Number(totalSkorButir.toFixed(2));
+      const totalSoal = BANK_SOAL.length;
+      const nilaiAkhir = Number(((jmlBenar / totalSoal) * 100).toFixed(2));
+      const detikTerpakai = DURASI_DETIK - sisaDetik;
+      const durasiTeks = `${Math.floor(detikTerpakai / 60)} menit ${detikTerpakai % 60} detik`;
+
+      const mapel = document.getElementById("mataPelajaran").value;
+      const nama = document.getElementById("namaSiswa").value.trim();
+      const kelas = document.getElementById("kelas").value.trim();
+      const noAbsen = document.getElementById("noAbsen").value.trim();
+
+      examCard.classList.add("hidden");
+      resultCard.classList.remove("hidden");
+      document.getElementById("resultIdentitas").textContent = `${nama} • Kelas ${kelas} • Absen ${noAbsen} (${mapel})`;
+      document.getElementById("skorAkhirText").textContent = nilaiAkhir;
+      document.getElementById("ringkasanSkorText").textContent = `Total Skor Benar: ${jmlBenar} dari ${totalSoal} soal`;
+
+      const payload = {
+        mataPelajaran: mapel, namaSiswa: nama, kelas, noAbsen,
+        durasi: durasiTeks, nilaiAkhir, jmlBenar, detailSoal
+      };
+
+      const syncStatus = document.getElementById("syncStatus");
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        syncStatus.textContent = "Data nilai dan analisis per butir soal berhasil tersimpan ke Spreadsheet.";
+      } catch (err) {
+        syncStatus.textContent = "Gagal terhubung ke Spreadsheet. Periksa koneksi internet atau URL Apps Script.";
+      }
+    }
+
+    document.getElementById("btnMulai").addEventListener("click", () => {
+      const nama = document.getElementById("namaSiswa").value.trim();
+      const kelas = document.getElementById("kelas").value.trim();
+      const absen = document.getElementById("noAbsen").value.trim();
+      const mapelSelect = document.getElementById("mataPelajaran");
+      const mapelText = mapelSelect.options[mapelSelect.selectedIndex].text;
+      if (!nama || !kelas || !absen) {
+        alert("Mohon lengkapi Nama Siswa, Kelas, dan No. Absen terlebih dahulu.");
+        return;
+      }
+      document.getElementById("headerPeserta").innerHTML = `<span>${nama} (Kelas ${kelas} - No. ${absen})</span>`;
+      document.getElementById("labelMapelAktif").textContent = mapelText;
+      loginCard.classList.add("hidden");
+      examCard.classList.remove("hidden");
+      renderSoalAktif();
+      mulaiTimer();
+    });
+
+    btnPrev.addEventListener("click", () => { if (indexAktif > 0) { indexAktif--; renderSoalAktif(); } });
+    btnNext.addEventListener("click", () => {
+      if (indexAktif < BANK_SOAL.length - 1) { indexAktif++; renderSoalAktif(); }
+      else { selesaikanUjian(false); }
+    });
+    chkRagu.addEventListener("change", (e) => { statusRagu[indexAktif] = e.target.checked; });
+
+    document.querySelectorAll(".font-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".font-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        soalBodyBox.style.fontSize = btn.dataset.size;
+      });
+    });
+
+    document.getElementById("btnDaftarSoal").addEventListener("click", () => {
+      renderGridDaftarSoal();
+      document.getElementById("modalDaftar").classList.remove("hidden");
+    });
+    document.getElementById("closeDaftar").addEventListener("click", () => document.getElementById("modalDaftar").classList.add("hidden"));
+    document.getElementById("btnInfoSoal").addEventListener("click", () => document.getElementById("modalInfo").classList.remove("hidden"));
+    document.getElementById("closeInfo").addEventListener("click", () => document.getElementById("modalInfo").classList.add("hidden"));
+  </script>
+</body>
+</html>
